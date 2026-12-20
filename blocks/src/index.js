@@ -221,10 +221,10 @@ const Edit = ( props ) => {
 						left: showLeftHandle,
 					} }
 					onResizeStart={ () => toggleSelection( false ) }
-					onResizeStop={ ( event, direction, elt, delta ) => {
+					onResizeStop={ ( event, direction, elt ) => {
 						setAttributes( {
-							width: parseInt( width + delta.width, 10 ),
-							height: parseInt( height + delta.height, 10 ),
+							width: String( elt.offsetWidth ),
+							height: String( elt.offsetHeight ),
 						} );
 						toggleSelection( true );
 					} }
